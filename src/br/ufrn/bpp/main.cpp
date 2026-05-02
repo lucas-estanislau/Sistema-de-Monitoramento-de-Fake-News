@@ -1,125 +1,56 @@
 #include <iostream>
-#include <vector>
 #include <string>
+#include "GerenciadorDeNoticias.h"
 
-using namespace std;
-
-struct Noticia {
-    string texto;
-    string classificacao;
-};
-
-vector<Noticia> vetorDeNoticias;
-
-// função que faz tudo
-void adicionarNoticiaNoVetor(string novoTexto, string novaClassificacao = "") {
-    // adiciona coisa
-    /* criar uma função para validar o texto (se for vazio, não adiciona)
-    logo não precisará de tratamento na função de adicionar*/
-    if (novoTexto != "") {
-        Noticia novaNoticia;
-        novaNoticia.texto = novoTexto;
-
-        if (novaClassificacao == "") {
-            novaNoticia.classificacao = "duvidosa";
-        } else {
-            novaNoticia.classificacao = novaClassificacao;
-        }
-
-        vetorDeNoticias.push_back(novaNoticia);
-    } else {
-        cout << "erro" << endl;
-    }
-}
-
-void listarNoticias() {
-    // lista tudo
-    for (int i = 0; i < vetorDeNoticias.size(); i++) {
-        cout << "Texto: " << vetorDeNoticias[i].texto << endl;
-        cout << "Classificacao: " << vetorDeNoticias[i].classificacao << endl;
-        cout << "-------------------" << endl;
-    }
-}
-
-string definirClassificacaoDaNoticia(string noticia) {
-
-    // separar em função PontuarScoreDaNoticia (texto) - return int score
-    int score = 0;
-    
-    if (noticia.find("FONTE") == string::npos) {
-        score = score + 1;
-    }
-    if (noticia.find("!!!") != string::npos) { // tentar melhorar a leitura de código
-        score = score + 1;
-    }
-    if (noticia.find("URGENTE") != string::npos) {
-        score = score + 1;
-    }
-    if (noticia.length() < 10) {
-        score = score + 1;
-    }
-
-    // separar em função ClassificarNoticia (int score) - return string classificacao
-    if (score == 0) {
-        return "confiavel";
-    } else if (score == 1) {
-        return "duvidosa";
-    } else {
-        return "falsa";
-    }
-}
+GerenciadorDeNoticias gerenciador;
 
 void add_manual() {
-    string texto, classificacao;
+    std::string texto, classificacao;
 
-    cout << "Digite o texto: ";
-    getline(cin, texto);
+    std::cout << "Digite o texto: ";
+    getline(std::cin, texto);
 
-    cout << "Digite classificacao: "; // tratar entrada com menu 1. confiável 2. duvidosa 3. falsa (perguntar ao professor)
-    getline(cin, classificacao);
-
-    if (classificacao == "") {
-        adicionarNoticiaNoVetor(texto);
-    } else {
-        adicionarNoticiaNoVetor(texto, classificacao);
+    while (classificacao == "") {
+        std::cout << "Digite a classificacao (confiavel, duvidosa, falsa): ";
+        getline(std::cin, classificacao);
+        if (classificacao == "") {
+            std::cout << "Classificacao obrigatoria no modo manual." << std::endl;
+        }
     }
+
+    gerenciador.adicionar(texto, classificacao);
 }
 
 void add_auto() {
-    string texto, classificacao;
+    std::string texto;
+    std::cout << "Digite o texto: ";
+    getline(std::cin, texto);
 
-    cout << "Digite o texto: ";
-    getline(cin, texto);
-
-    classificacao = definirClassificacaoDaNoticia(texto);
-    adicionarNoticiaNoVetor(texto, classificacao);
+    gerenciador.adicionar(texto);
 }
 
 void menu() {
     while (true) {
-        cout << "1 - adicionar manual" << endl;
-        cout << "2 - adicionar automatico" << endl;
-        cout << "3 - listar" << endl;
-        cout << "4 - sair" << endl;
-
-        string op;
-        getline(cin, op);
-
+        std::cout << "1 - adicionar manual" << std::endl;
+        std::cout << "2 - adicionar automatico" << std::endl;
+        std::cout << "3 - listar" << std::endl;
+        std::cout << "4 - sair" << std::endl;
+        std::string op;
+        getline(std::cin, op);
         if (op == "1") {
             add_manual();
         } else if (op == "2") {
             add_auto();
         } else if (op == "3") {
-            listarNoticias();
+            gerenciador.listar();
         } else if (op == "4") {
             break;
         } else {
-            cout << "errado" << endl;
+            std::cout << "errado" << std::endl;
         }
     }
 }
 
-// inicia programa
 int main() {
     menu();
     return 0;
