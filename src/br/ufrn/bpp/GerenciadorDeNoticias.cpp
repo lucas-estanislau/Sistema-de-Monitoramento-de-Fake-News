@@ -2,19 +2,14 @@
 #include <iostream>
 #include <algorithm>
 
-void GerenciadorDeNoticias::adicionarNoticia(const std::string& texto, const std::string& classificacao) {
+void GerenciadorDeNoticias::adicionarNoticia(const std::string& texto,const std::string& classificacao) {
     if (!validarNoticia(texto, classificacao)) {
         return;
     }
 
     Noticia novaNoticia;
     novaNoticia.texto = texto;
-
-    if (classificacao == "") {
-        novaNoticia.classificacao = analisador.classificar(texto);
-    } else {
-        novaNoticia.classificacao = classificacao;
-    }
+    novaNoticia.classificacao = toUpper(classificacao);
 
     noticias.push_back(novaNoticia);
 }
@@ -40,11 +35,16 @@ bool GerenciadorDeNoticias::validarNoticia(const std::string& texto, const std::
 }
 
 bool GerenciadorDeNoticias::validarClassificacao(const std::string& classificacao) const {
-    std::string lower = classificacao;
-    std::transform(lower.begin(), lower.end(), lower.begin(), ::tolower);
+    std::string upper = classificacao;
+    std::transform(upper.begin(), upper.end(), upper.begin(), ::toupper);
 
-    return lower == ""
-        || lower == "confiavel"
-        || lower == "duvidosa"
-        || lower == "falsa";
+    return upper == ""
+        || upper == "CONFIAVEL"
+        || upper == "DUVIDOSA"
+        || upper == "FALSA";
+}
+
+std::string GerenciadorDeNoticias::toUpper(std::string texto) {
+    std::transform(texto.begin(), texto.end(), texto.begin(), ::toupper);
+    return texto;
 }

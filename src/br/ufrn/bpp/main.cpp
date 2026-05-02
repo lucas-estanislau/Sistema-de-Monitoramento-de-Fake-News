@@ -3,50 +3,54 @@
 #include "GerenciadorDeNoticias.h"
 
 GerenciadorDeNoticias gerenciador;
+AnalisadorDeNoticias analisador;
 
-void add_manual() {
+void adicionarNoticiaManual() {
     std::string texto, classificacao;
 
     std::cout << "Digite o texto: ";
     getline(std::cin, texto);
 
     while (classificacao == "") {
-        std::cout << "Digite a classificacao (confiavel, duvidosa, falsa): ";
+        std::cout << "Digite a classificacao (CONFIAVEL, DUVIDOSA, FALSA): ";
         getline(std::cin, classificacao);
         if (classificacao == "") {
             std::cout << "Classificacao obrigatoria no modo manual." << std::endl;
         }
     }
 
-    gerenciador.adicionar(texto, classificacao);
+    gerenciador.adicionarNoticia(texto, classificacao);
 }
 
-void add_auto() {
-    std::string texto;
+void adicionarNoticiaAutomatica() {
+    std::string texto, classificacao;
+
     std::cout << "Digite o texto: ";
     getline(std::cin, texto);
 
-    gerenciador.adicionar(texto);
+    classificacao = analisador.classificar(texto);
+
+    gerenciador.adicionarNoticia(texto, classificacao);
 }
 
 void menu() {
     while (true) {
-        std::cout << "1 - adicionar manual" << std::endl;
-        std::cout << "2 - adicionar automatico" << std::endl;
-        std::cout << "3 - listar" << std::endl;
-        std::cout << "4 - sair" << std::endl;
-        std::string op;
-        getline(std::cin, op);
-        if (op == "1") {
-            add_manual();
-        } else if (op == "2") {
-            add_auto();
-        } else if (op == "3") {
-            gerenciador.listar();
-        } else if (op == "4") {
+        std::cout << "1 - Adicionar manual" << std::endl;
+        std::cout << "2 - Adicionar automatico" << std::endl;
+        std::cout << "3 - Listar" << std::endl;
+        std::cout << "4 - Sair" << std::endl;
+        std::string opcao;
+        getline(std::cin, opcao);
+        if (opcao == "1") {
+            adicionarNoticiaManual();
+        } else if (opcao == "2") {
+            adicionarNoticiaAutomatica();
+        } else if (opcao == "3") {
+            gerenciador.listarNoticias();
+        } else if (opcao == "4") {
             break;
         } else {
-            std::cout << "errado" << std::endl;
+            std::cout << "Opcao invalida." << std::endl;
         }
     }
 }

@@ -5,14 +5,15 @@
 #include "AnalisadorDeNoticias.h"
 
 class GerenciadorDeNoticias {
-public:
-    void adicionarNoticia(const std::string& texto, const std::string& classificacao = "");
-    void listarNoticias() const;
+    public:
+        void adicionarNoticia(const std::string& texto, const std::string& classificacao);
+        void listarNoticias() const;
 
-private:
-    std::vector<Noticia> noticias;
-    AnalisadorDeNoticias analisador;
+    private:
+        std::vector<Noticia> noticias;
+        AnalisadorDeNoticias analisador;
 
-    bool validarNoticia(const std::string& texto, const std::string& classificacao) const;
-    bool validarClassificacao(const std::string& classificacao) const;
+        bool validarNoticia(const std::string& texto, const std::string& classificacao) const;
+        bool validarClassificacao(const std::string& classificacao) const;
+        std::string toUpper(std::string texto);
 };
