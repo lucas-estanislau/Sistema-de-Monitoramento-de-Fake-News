@@ -39,9 +39,29 @@ void menu() {
         std::cout << "2 - Adicionar automatico" << std::endl;
         std::cout << "3 - Listar" << std::endl;
         std::cout << "4 - Sair" << std::endl;
-        std::string opcao;
-        getline(std::cin, opcao);
-        if (opcao == "1") {
+        
+        int opcao;
+        std::cin >> opcao;
+        std::cin.ignore();
+
+        switch (opcao) {
+            case 1:
+                adicionarNoticiaManual();
+                break;
+            case 2:
+                adicionarNoticiaAutomatica();
+                break;
+            case 3: 
+                gerenciador.listarNoticias();
+                break;
+            case 4:
+                return;
+                break;
+        default:
+            std::cout << "Opcao invalida." << std::endl;
+            break;
+        }
+        /*if (opcao == "1") {
             adicionarNoticiaManual();
         } else if (opcao == "2") {
             adicionarNoticiaAutomatica();
@@ -51,7 +71,7 @@ void menu() {
             break;
         } else {
             std::cout << "Opcao invalida." << std::endl;
-        }
+        }*/
     }
 }
 
