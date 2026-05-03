@@ -6,6 +6,8 @@
 
 class GerenciadorDeNoticias {
     public:
+        void adicionarNoticiaManual();
+        void adicionarNoticiaAutomatica();
         void adicionarNoticia(const std::string& texto, const std::string& classificacao);
         void listarNoticias() const;
 

@@ -2,6 +2,34 @@
 #include <iostream>
 #include <algorithm>
 
+void GerenciadorDeNoticias::adicionarNoticiaManual() {
+    std::string texto, classificacao;
+
+    std::cout << "Digite o texto: ";
+    getline(std::cin, texto);
+
+    while (classificacao == "") {
+        std::cout << "Digite a classificacao (CONFIAVEL, DUVIDOSA, FALSA): ";
+        getline(std::cin, classificacao);
+        if (classificacao == "") {
+            std::cout << "Classificacao obrigatoria no modo manual." << std::endl;
+        }
+    }
+
+    adicionarNoticia(texto, classificacao);
+}
+
+void GerenciadorDeNoticias::adicionarNoticiaAutomatica() {
+    std::string texto, classificacao;
+
+    std::cout << "Digite o texto: ";
+    getline(std::cin, texto);
+
+    classificacao = analisador.classificar(texto);
+
+    adicionarNoticia(texto, classificacao);
+}
+
 void GerenciadorDeNoticias::adicionarNoticia(const std::string& texto,const std::string& classificacao) {
     if (!validarNoticia(texto, classificacao)) {
         return;
