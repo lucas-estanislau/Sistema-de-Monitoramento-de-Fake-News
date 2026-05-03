@@ -5,7 +5,6 @@
 
 int main() {
     GerenciadorDeNoticias gerenciador;
-    
     menu(gerenciador);
     return 0;
 }

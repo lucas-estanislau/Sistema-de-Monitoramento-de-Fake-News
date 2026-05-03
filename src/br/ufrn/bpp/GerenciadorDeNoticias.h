@@ -17,5 +17,5 @@ class GerenciadorDeNoticias {
 
         bool validarNoticia(const std::string& texto, const std::string& classificacao) const;
         bool validarClassificacao(const std::string& classificacao) const;
-        std::string toUpper(std::string texto);
+        std::string converterParaMaiusculas(std::string texto) const;
 };

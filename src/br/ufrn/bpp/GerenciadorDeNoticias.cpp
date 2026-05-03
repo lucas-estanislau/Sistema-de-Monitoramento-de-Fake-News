@@ -37,7 +37,7 @@ void GerenciadorDeNoticias::adicionarNoticia(const std::string& texto,const std:
 
     Noticia novaNoticia;
     novaNoticia.texto = texto;
-    novaNoticia.classificacao = toUpper(classificacao);
+    novaNoticia.classificacao = converterParaMaiusculas(classificacao);
 
     noticias.push_back(novaNoticia);
 }
@@ -63,16 +63,12 @@ bool GerenciadorDeNoticias::validarNoticia(const std::string& texto, const std::
 }
 
 bool GerenciadorDeNoticias::validarClassificacao(const std::string& classificacao) const {
-    std::string upper = classificacao;
-    std::transform(upper.begin(), upper.end(), upper.begin(), ::toupper);
+    std::string classificacaoMaiuscula = converterParaMaiusculas(classificacao);
 
-    return upper == ""
-        || upper == "CONFIAVEL"
-        || upper == "DUVIDOSA"
-        || upper == "FALSA";
+    return classificacaoMaiuscula == "CONFIAVEL" || classificacaoMaiuscula == "DUVIDOSA" || classificacaoMaiuscula == "FALSA";
 }
 
-std::string GerenciadorDeNoticias::toUpper(std::string texto) {
+std::string GerenciadorDeNoticias::converterParaMaiusculas(std::string texto) const {
     std::transform(texto.begin(), texto.end(), texto.begin(), ::toupper);
     return texto;
 }
