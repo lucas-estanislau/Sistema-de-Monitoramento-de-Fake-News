@@ -5,6 +5,13 @@ std::string AnalisadorDeNoticias::classificar(const std::string& texto) {
     return classificarPorScore(score);
 }
 
+/*
+* Implementa a lógica de pontuação baseada em:
+* - Falta de menção à "FONTE" (+1)
+* - Uso excessivo de exclamações "!!!" (+1)
+* - Uso de termos sensacionalistas "URGENTE" (+1)
+* - Texto excessivamente curto (+1)
+*/
 int AnalisadorDeNoticias::calcularScore(const std::string& texto) {
     int score = 0;
 
