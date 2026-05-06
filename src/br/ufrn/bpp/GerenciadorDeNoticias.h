@@ -33,8 +33,8 @@ class GerenciadorDeNoticias {
         void listarNoticias() const;
 
     private:
-    std::vector<Noticia> noticias; // Vetor que armazena as notícias cadastradas.
-    AnalisadorDeNoticias analisador; // Instância do analisador para classificação automática.
+        std::vector<Noticia> noticias; // Vetor que armazena as notícias cadastradas.
+        AnalisadorDeNoticias analisador; // Instância do analisador para classificação automática.
     
     /*
     * @brief Valida se os campos da notícia estão preenchidos corretamente.
